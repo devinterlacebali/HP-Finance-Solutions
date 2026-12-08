@@ -2,8 +2,8 @@
 // and emails it to the practice through Resend. The API key is an environment variable,
 // never shipped to the browser.
 //   RESEND_API_KEY  (required)  https://resend.com/api-keys
-//   RESEND_FROM     (optional)  e.g. "HP Finance Solutions <leads@hpsolutions.com.au>" - must be on a domain verified in Resend
-//   LEAD_TO         (optional)  defaults to info@hpsolutions.com.au
+//   RESEND_FROM     (optional)  e.g. "HP Finance Solutions <leads@hpfinancesolutions.com.au>" - must be on a domain verified in Resend
+//   LEAD_TO         (optional)  defaults to info@hpfinancesolutions.com.au
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clean = (v, max = 500) => String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM || "HP Finance Solutions <onboarding@resend.dev>";
-  const to = process.env.LEAD_TO || "info@hpsolutions.com.au";
+  const to = process.env.LEAD_TO || "info@hpfinancesolutions.com.au";
   if (!apiKey) return res.status(500).json({ ok: false, error: "not_configured" });
 
   const lead = typeof req.body === "string" ? safeParse(req.body) : req.body;
